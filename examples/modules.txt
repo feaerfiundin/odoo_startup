@@ -1,0 +1,6 @@
+## area: base | Platform
+date_range
+queue_job
+
+## area: mrp | Manufacturing
+mrp_tag
