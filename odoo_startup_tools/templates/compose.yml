@@ -1,0 +1,28 @@
+services:
+  db:
+    image: ${POSTGRES_IMAGE}
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+  odoo:
+    image: ${ODOO_IMAGE}
+    pull_policy: never
+    depends_on: [db]
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${POSTGRES_PASSWORD}
+    command: ["odoo", "--load=${ODOO_LOAD}", "--db-filter=^${ODOO_DB}$$", "-d", "${ODOO_DB}"]
+    ports:
+      - "${HTTP_PORT}:8069"
+    volumes:
+      - ./production/addons:/mnt/extra-addons:ro
+      - ./production/data:/var/lib/odoo
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
+    restart: unless-stopped
+volumes:
+  pgdata:

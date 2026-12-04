@@ -1,0 +1,20 @@
+[odoo]
+base_image = "odoo:18.0"
+image_name = "odoo-startup"
+database = "odoo"
+
+[postgres]
+image = "postgres:17-alpine"
+
+[production]
+compose_project = "odoo-startup"
+http_port = 8069
+
+[test]
+# Odoo --test-tags run on the empty database, e.g. "/report_studio". Empty: no tests.
+tags = ""
+# regular expressions of log errors that are known and acceptable
+ignore_errors = []
+timeout = 7200
+# shell command receiving the outcome of "check" on standard input
+notify_command = ""
