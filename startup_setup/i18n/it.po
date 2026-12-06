@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:10+0000\n"
-"PO-Revision-Date: 2026-12-06 21:10+0000\n"
+"POT-Creation-Date: 2026-12-06 22:07+0000\n"
+"PO-Revision-Date: 2026-12-06 22:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -269,6 +269,14 @@ msgid "Has Config"
 msgstr "Ha configurazione"
 
 #. module: startup_setup
+#: model:ir.model.fields,help:startup_setup.field_startup_setup_plan__batch_size
+msgid ""
+"How many modules 'Install the next modules' installs together. Keep it small"
+" in production: the whole batch must finish within the worker time limit "
+"(limit_time_real) and a failure rolls back all of it."
+msgstr "Quanti moduli installa insieme 'Installa i prossimi moduli'. In produzione tienilo basso: l'intero gruppo deve finire entro il limite di tempo del worker (limit_time_real) e un errore annulla tutto il gruppo."
+
+#. module: startup_setup
 #: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__id
 #: model:ir.model.fields,field_description:startup_setup.field_startup_setup_guide__id
 #: model:ir.model.fields,field_description:startup_setup.field_startup_setup_import__id
@@ -298,6 +306,7 @@ msgstr "Nella lista"
 
 #. module: startup_setup
 #: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_list
 msgid "Install"
 msgstr "Installa"
 
@@ -310,6 +319,11 @@ msgstr "Ordine di installazione: prima le dipendenze."
 #: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
 msgid "Install the next module"
 msgstr "Installa il prossimo modulo"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+msgid "Install the next modules"
+msgstr "Installa i prossimi moduli"
 
 #. module: startup_setup
 #. odoo-python
@@ -326,9 +340,9 @@ msgstr "Data di installazione"
 #. odoo-python
 #: code:addons/startup_setup/models/setup_step.py:0
 msgid ""
-"Installing %(name)s failed:\n"
+"Installing %(names)s failed:\n"
 "%(error)s"
-msgstr "L'installazione di %(name)s non è riuscita:\n%(error)s"
+msgstr "L'installazione di %(names)s non è riuscita:\n%(error)s"
 
 #. module: startup_setup
 #: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__last_error
@@ -455,6 +469,11 @@ msgid "Modules of the list that need this one."
 msgstr "Moduli della lista che richiedono questo."
 
 #. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__batch_size
+msgid "Modules per batch"
+msgstr "Moduli per gruppo"
+
+#. module: startup_setup
 #: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__name
 #: model:ir.model.fields,field_description:startup_setup.field_startup_setup_guide__name
 #: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__name
@@ -470,6 +489,12 @@ msgstr "Prossimo passo"
 #: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
 msgid "Next to install"
 msgstr "Prossimo da installare"
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_step.py:0
+msgid "None of the selected modules is waiting to be installed."
+msgstr "Nessuno dei moduli selezionati è in attesa di installazione."
 
 #. module: startup_setup
 #: model:ir.model.fields.selection,name:startup_setup.selection__startup_setup_step__state__missing
@@ -577,6 +602,12 @@ msgstr "Richiesto da"
 #: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__sequence
 msgid "Sequence"
 msgstr "Sequenza"
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_plan.py:0
+msgid "Set how many modules to install together (at least 1)."
+msgstr "Indica quanti moduli installare insieme (almeno 1)."
 
 #. module: startup_setup
 #: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__settings_field_ids
@@ -702,6 +733,20 @@ msgid "The module is installed now and the interface reloads. Continue?"
 msgstr "Il modulo viene installato ora e l'interfaccia si ricarica. Continuare?"
 
 #. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+msgid ""
+"The next modules (see 'Modules per batch') are installed together now and "
+"the interface reloads. If one fails, none is installed. Continue?"
+msgstr "I prossimi moduli (vedi 'Moduli per gruppo') vengono installati insieme ora e l'interfaccia si ricarica. Se uno non riesce, non viene installato nessuno. Continuare?"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_list
+msgid ""
+"The selected modules are installed together now and the interface reloads. "
+"If one fails, none is installed. Continue?"
+msgstr "I moduli selezionati vengono installati insieme ora e l'interfaccia si ricarica. Se uno non riesce, non viene installato nessuno. Continuare?"
+
+#. module: startup_setup
 #. odoo-python
 #: code:addons/startup_setup/models/setup_step.py:0
 msgid "This menu does not open anything."
@@ -722,6 +767,13 @@ msgstr "Da configurare"
 #: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_search
 msgid "To install"
 msgstr "Da installare"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+msgid ""
+"To install several chosen modules together, open \"To install\" above,\n"
+"                        select them and press \"Install\"."
+msgstr "Per installare insieme più moduli a scelta, apri \"Da installare\" qui sopra,\n                        selezionali e premi \"Installa\"."
 
 #. module: startup_setup
 #. odoo-python

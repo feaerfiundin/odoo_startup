@@ -21,6 +21,13 @@ class StartupSetupPlan(models.Model):
     count_done = fields.Integer(compute="_compute_counts")
     count_problem = fields.Integer(compute="_compute_counts")
     next_step_id = fields.Many2one("startup.setup.step", compute="_compute_counts")
+    batch_size = fields.Integer(
+        "Modules per batch",
+        default=10,
+        help="How many modules 'Install the next modules' installs together. "
+        "Keep it small in production: the whole batch must finish within the "
+        "worker time limit (limit_time_real) and a failure rolls back all of it.",
+    )
 
     @api.depends("step_ids")
     def _compute_counts(self):
@@ -39,6 +46,16 @@ class StartupSetupPlan(models.Model):
         if not self.next_step_id:
             raise UserError(_("Every installable module of this plan is installed."))
         return self.next_step_id.action_install()
+
+    def action_install_batch(self):
+        """Install the next modules to install, together (batch_size of them)."""
+        self.ensure_one()
+        if self.batch_size < 1:
+            raise UserError(_("Set how many modules to install together (at least 1)."))
+        steps = self.step_ids.sorted("sequence").filtered(lambda s: s.state == "pending")[: self.batch_size]
+        if not steps:
+            raise UserError(_("Every installable module of this plan is installed."))
+        return steps._install(focus="plan:%d" % self.id)
 
     def action_refresh_guides(self):
         """Add the checklist lines of guides added after the import."""
@@ -66,14 +83,17 @@ class StartupSetupPlan(models.Model):
 
     @api.model
     def _action_open_current(self):
-        """Action of the menu entry: the step installed last, if it still needs
-        configuring, otherwise the latest plan (or the import wizard)."""
+        """Action of the menu entry and of the reload after an install: the
+        step installed alone, if it needs configuring; the plan of the last
+        install; otherwise the latest plan (or the import wizard)."""
         params = self.env["ir.config_parameter"].sudo()
-        step = self.env["startup.setup.step"].browse(int(params.get_param(FOCUS_PARAM) or 0)).exists()
+        kind, _sep, ident = (params.get_param(FOCUS_PARAM) or "").partition(":")
         params.set_param(FOCUS_PARAM, "")
+        ident = int(ident) if ident.isdigit() else 0
+        step = self.env["startup.setup.step"].browse(ident if kind == "step" else 0).exists()
         if step and step.state == "configure":
             return step._form_action()
-        plan = step.plan_id or self.search([], limit=1)
+        plan = step.plan_id or self.browse(ident if kind == "plan" else 0).exists() or self.search([], limit=1)
         if not plan:
             return self.env["ir.actions.actions"]._for_xml_id("startup_setup.action_startup_setup_import")
         return {

@@ -29,10 +29,10 @@ def is_core_module(name):
     return bool(path) and os.path.realpath(path).startswith(ODOO_DIR)
 
 
-def record_error(dbname, step_id, message):
-    """Save an install error with a new cursor: the request's one is rolled back."""
+def record_error(dbname, step_ids, message):
+    """Save an install error on steps with a new cursor: the request's one is rolled back."""
     with odoo.sql_db.db_connect(dbname).cursor() as cr:
-        cr.execute("UPDATE startup_setup_step SET last_error = %s WHERE id = %s", (message, step_id))
+        cr.execute("UPDATE startup_setup_step SET last_error = %s WHERE id = ANY(%s)", (message, list(step_ids)))
 
 
 class StartupSetupStep(models.Model):
@@ -196,21 +196,52 @@ class StartupSetupStep(models.Model):
                     ", ".join(sorted(todo.mapped("name"))),
                 )
             )
-        _logger.info("startup_setup: installing %s", self.module_name)
-        step_id, name, dbname = self.id, self.module_name, self.env.cr.dbname
+        return self._install(focus="step:%d" % self.id)
+
+    def action_install_selected(self):
+        """Install the selected modules together, in one operation.
+
+        Steps that are not waiting to be installed are skipped. Dependencies
+        not installed yet are installed with them (Odoo resolves them). If one
+        module fails, Odoo rolls back the whole operation and the error is
+        kept on every selected step. Afterwards the interface reloads on the plan.
+        """
+        steps = self.filtered(lambda s: s.state == "pending")
+        if not steps:
+            raise UserError(_("None of the selected modules is waiting to be installed."))
+        return steps._install(focus="plan:%d" % steps[0].plan_id.id)
+
+    def _install(self, focus):
+        """Install the modules of these steps in one operation.
+
+        :param str focus: what the interface opens afterwards: "step:<id>" or "plan:<id>"
+        :returns: the action that reloads the interface (or a module's setup wizard)
+        """
+        ids, names, dbname = self.ids, sorted(self.mapped("module_name")), self.env.cr.dbname
+        plan_ids = self.plan_id.ids
+        _logger.info("startup_setup: installing %s", ", ".join(names))
         try:
             result = self.module_id.button_immediate_install()
-        except Exception as error:  # noqa: BLE001 - shown to the user and saved on the step
-            _logger.exception("startup_setup: installing %s failed", name)
-            record_error(dbname, step_id, str(error))
-            raise UserError(_("Installing %(name)s failed:\n%(error)s", name=name, error=error)) from error
+        except Exception as error:  # noqa: BLE001 - shown to the user and saved on the steps
+            _logger.exception("startup_setup: installing %s failed", ", ".join(names))
+            record_error(dbname, ids, str(error))
+            raise UserError(
+                _("Installing %(names)s failed:\n%(error)s", names=", ".join(names), error=error)
+            ) from error
         # The registry was rebuilt: use the new model class.
-        step = self.env[self._name].browse(step_id)
-        step.write({"last_error": False, "installed_date": fields.Datetime.now()})
-        step._sync_checks()
-        self.env["ir.config_parameter"].sudo().set_param(FOCUS_PARAM, str(step_id))
+        Step = self.env[self._name]
+        now = fields.Datetime.now()
+        Step.browse(ids).write({"last_error": False})
+        # Every step of the plans whose module is now installed (dependencies
+        # installed along with the selection included).
+        installed = Step.search([("plan_id", "in", plan_ids), ("installed_date", "=", False)]).filtered(
+            lambda s: s.module_id.state in INSTALLED
+        )
+        installed.write({"installed_date": now})
+        installed._sync_checks()
+        self.env["ir.config_parameter"].sudo().set_param(FOCUS_PARAM, focus)
         if result and result.get("type") == "ir.actions.act_window":
-            return result  # a configuration wizard of the module (ir.actions.todo): show it first
+            return result  # a configuration wizard of a module (ir.actions.todo): show it first
         action = self.env.ref("startup_setup.action_startup_setup_current")
         return {"type": "ir.actions.client", "tag": "reload", "params": {"action_id": action.id}}
 

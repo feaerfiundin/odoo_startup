@@ -107,6 +107,10 @@
         <field name="arch" type="xml">
             <list decoration-muted="state == 'done'" decoration-warning="state == 'configure'"
                   decoration-danger="state in ('missing', 'blocked')" decoration-info="state == 'pending'">
+                <header>
+                    <button name="action_install_selected" type="object" string="Install" class="btn-primary"
+                            confirm="The selected modules are installed together now and the interface reloads. If one fails, none is installed. Continue?"/>
+                </header>
                 <field name="sequence" widget="handle" column_invisible="1"/>
                 <field name="plan_id" optional="hide"/>
                 <field name="module_name"/>

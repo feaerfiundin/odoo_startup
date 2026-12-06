@@ -102,6 +102,15 @@ configure each of them, Odoo's own modules included.
 3. *Install the next module* installs only the next module (its dependencies
    are already installed), then the interface reloads on that module's page.
    If the install fails, Odoo rolls it back and the error is kept on the step.
+   To install several modules together, in one operation:
+   - *Install the next modules* installs the next *Modules per batch* (10 by
+     default) of the plan;
+   - in the list of steps (*To install*), select any modules and press
+     *Install*: their missing dependencies are installed with them.
+
+   If one module of a batch fails, Odoo rolls back the whole batch and the
+   error is kept on every selected step. In production keep batches small:
+   the whole batch must finish within the worker time limit (`limit_time_real`).
 4. The page of a module shows what to configure:
    - **Guide**: hand-written tasks (data/guides_*.xml, in Italian) for the key
      modules: company and fiscal data, accounting, Italian localization (e-invoicing,

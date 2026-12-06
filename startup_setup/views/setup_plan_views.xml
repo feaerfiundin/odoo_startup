@@ -9,6 +9,9 @@
                     <button name="action_install_next" type="object" class="btn-primary"
                             string="Install the next module" invisible="not next_step_id"
                             confirm="The module is installed now and the interface reloads. Continue?"/>
+                    <button name="action_install_batch" type="object"
+                            string="Install the next modules" invisible="not next_step_id"
+                            confirm="The next modules (see 'Modules per batch') are installed together now and the interface reloads. If one fails, none is installed. Continue?"/>
                     <button name="action_refresh_guides" type="object" string="Refresh guides"/>
                 </header>
                 <sheet>
@@ -32,6 +35,7 @@
                     <group>
                         <group>
                             <field name="next_step_id" string="Next to install"/>
+                            <field name="batch_size"/>
                             <field name="count_total" string="Modules"/>
                         </group>
                         <group>
@@ -42,6 +46,10 @@
                         Lines of the file that are not module names, ignored:
                         <field name="import_errors" nolabel="1"/>
                     </div>
+                    <p class="text-muted">
+                        To install several chosen modules together, open "To install" above,
+                        select them and press "Install".
+                    </p>
                     <field name="step_ids" readonly="1">
                         <list decoration-muted="state == 'done'" decoration-warning="state == 'configure'"
                               decoration-danger="state in ('missing', 'blocked')" decoration-info="state == 'pending'">
