@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guide di configurazione: una per compito, in italiano. -->
+<odoo>
+    <record id="guide_base_company" model="startup.setup.guide">
+        <field name="module_name">base</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">base.menu_action_res_company_form</field>
+        <field name="name">Dati dell'azienda</field>
+        <field name="body" type="html"><div><p>Ragione sociale, indirizzo, Partita IVA, codice fiscale, telefono, e-mail e logo. Vengono stampati su preventivi, fatture e DDT e usati dalla fatturazione elettronica: completali prima di emettere documenti.</p></div></field>
+    </record>
+    <record id="guide_base_lang" model="startup.setup.guide">
+        <field name="module_name">base</field>
+        <field name="sequence">20</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">base.menu_res_lang_act_window</field>
+        <field name="name">Lingua italiana</field>
+        <field name="body" type="html"><div><p>Attiva l'italiano e impostalo come lingua degli utenti e dei partner italiani. Ogni modulo installato dopo carica già le sue traduzioni.</p></div></field>
+    </record>
+    <record id="guide_base_users" model="startup.setup.guide">
+        <field name="module_name">base</field>
+        <field name="sequence">30</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">base.menu_action_res_users</field>
+        <field name="name">Utenti e diritti</field>
+        <field name="body" type="html"><div><p>Crea gli utenti personali (niente account condivisi) e assegna a ciascuno solo i gruppi che servono. Rivedi i diritti dopo ogni app installata: ogni app aggiunge i suoi gruppi.</p></div></field>
+    </record>
+    <record id="guide_base_mail" model="startup.setup.guide">
+        <field name="module_name">base</field>
+        <field name="sequence">40</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">base.menu_mail_servers</field>
+        <field name="name">Server di posta in uscita</field>
+        <field name="body" type="html"><div><p>Configura il server SMTP aziendale, altrimenti le e-mail di preventivi, fatture e notifiche non partono. Prova la connessione con il pulsante apposito.</p></div></field>
+    </record>
+    <record id="guide_base_setup_settings" model="startup.setup.guide">
+        <field name="module_name">base_setup</field>
+        <field name="sequence">10</field>
+        <field name="target_type">settings</field>
+        <field name="name">Impostazioni generali</field>
+        <field name="body" type="html"><div><p>Controlla le impostazioni generali: azienda predefinita, formato dei documenti (layout di stampa), invito utenti e integrazioni.</p></div></field>
+    </record>
+</odoo>

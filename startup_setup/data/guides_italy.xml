@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guide di configurazione: una per compito, in italiano. -->
+<odoo>
+    <record id="guide_l10n_it_edi_company" model="startup.setup.guide">
+        <field name="module_name">l10n_it_edi</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">base.menu_action_res_company_form</field>
+        <field name="name">Dati fiscali per la fattura elettronica</field>
+        <field name="body" type="html"><div><p>Nell'azienda compila <b>Codice Fiscale</b> e <b>Regime fiscale</b> (per esempio RF01 ordinario) e, se presenti, i dati REA. Senza questi dati l'XML FatturaPA viene rifiutato.</p></div></field>
+    </record>
+    <record id="guide_l10n_it_edi_settings" model="startup.setup.guide">
+        <field name="module_name">l10n_it_edi</field>
+        <field name="sequence">20</field>
+        <field name="target_type">settings</field>
+        <field name="name">Canale con lo SdI</field>
+        <field name="body" type="html"><div><p>Nelle impostazioni di Contabilità, sezione fatturazione elettronica italiana, scegli la modalità di invio (test o produzione) e registra l'azienda presso il servizio di intermediazione. Usa la modalità di test finché non hai verificato tutto il flusso.</p></div></field>
+    </record>
+    <record id="guide_l10n_it_edi_sdi_channel" model="startup.setup.guide">
+        <field name="module_name">l10n_it_edi_sdi</field>
+        <field name="sequence">10</field>
+        <field name="target_type">none</field>
+        <field name="name">Invio tramite SdI</field>
+        <field name="body" type="html"><div><p>Questo modulo cambia il canale di invio a quello SdI: controlla con il commercialista quale canale usare (SdI diretto, PEC o intermediario) e configura solo quello.</p></div></field>
+    </record>
+    <record id="guide_l10n_it_vat_registries" model="startup.setup.guide">
+        <field name="module_name">l10n_it_vat_registries</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">l10n_it_vat_registries.menu_action_account_tax_registry_form</field>
+        <field name="name">Registri IVA</field>
+        <field name="body" type="html"><div><p>Crea i registri IVA (vendite, acquisti, corrispettivi) e assegna a ciascuno i suoi registri contabili.</p></div></field>
+    </record>
+    <record id="guide_l10n_it_vat_settlement" model="startup.setup.guide">
+        <field name="module_name">l10n_it_account_vat_period_end_settlement</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">l10n_it_account_vat_period_end_settlement.menu_account_vat_period_end_statement</field>
+        <field name="name">Liquidazione IVA</field>
+        <field name="body" type="html"><div><p>Prima della prima liquidazione servono gli intervalli di date mensili o trimestrali (tipi di intervallo) e i conti di debito e credito IVA sul registro della liquidazione.</p></div></field>
+    </record>
+    <record id="guide_l10n_it_riba_config" model="startup.setup.guide">
+        <field name="module_name">l10n_it_riba_oca</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">l10n_it_riba_oca.menu_riba_configuration</field>
+        <field name="name">Configurazione RiBa</field>
+        <field name="body" type="html"><div><p>Crea una configurazione per ogni banca presentatrice, con il tipo di distinta (salvo buon fine o al dopo incasso), registri e conti. Poi crea un termine di pagamento RiBa e assegnalo ai clienti.</p></div></field>
+    </record>
+    <record id="guide_l10n_it_ddt_types" model="startup.setup.guide">
+        <field name="module_name">l10n_it_delivery_note</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">l10n_it_delivery_note.stock_delivery_note_type_menu</field>
+        <field name="name">Tipi di DDT</field>
+        <field name="body" type="html"><div><p>Controlla i tipi di documento di trasporto e le loro sequenze, uno per tipo di operazione di magazzino.</p></div></field>
+    </record>
+    <record id="guide_l10n_it_ddt_data" model="startup.setup.guide">
+        <field name="module_name">l10n_it_delivery_note</field>
+        <field name="sequence">20</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">l10n_it_delivery_note.stock_picking_transport_reason_menu</field>
+        <field name="name">Causali e condizioni di trasporto</field>
+        <field name="body" type="html"><div><p>Rivedi causali, condizioni (porto franco, assegnato), metodi di trasporto e aspetto dei beni: sono i valori proposti sul DDT.</p></div></field>
+    </record>
+    <record id="guide_l10n_it_ddt_settings" model="startup.setup.guide">
+        <field name="module_name">l10n_it_delivery_note</field>
+        <field name="sequence">30</field>
+        <field name="target_type">settings</field>
+        <field name="name">Impostazioni DDT</field>
+        <field name="body" type="html"><div><p>Nelle impostazioni scegli cosa stampare sul DDT (riferimento dell'ordine e del cliente, vettore, metodo di consegna) e se il riferimento del partner è obbligatorio.</p></div></field>
+    </record>
+</odoo>

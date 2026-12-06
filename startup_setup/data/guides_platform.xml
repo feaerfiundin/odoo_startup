@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guide di configurazione: una per compito, in italiano. -->
+<odoo>
+    <record id="guide_queue_job_server" model="startup.setup.guide">
+        <field name="module_name">queue_job</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">queue_job.menu_queue_job</field>
+        <field name="name">Esecuzione dei job</field>
+        <field name="body" type="html"><div><p>I job partono solo se odoo.conf contiene <code>server_wide_modules = web,queue_job</code> e Odoo gira con i worker (<code>workers</code> maggiore di 0). Dopo l'installazione verifica che i job passino da "In attesa" a "Eseguito".</p></div></field>
+    </record>
+    <record id="guide_queue_job_channels" model="startup.setup.guide">
+        <field name="module_name">queue_job</field>
+        <field name="sequence">20</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">queue_job.menu_queue_job_channel</field>
+        <field name="name">Canali</field>
+        <field name="body" type="html"><div><p>I canali limitano quanti job girano insieme. Il canale root basta all'inizio: aggiungi canali solo per i moduli che generano molti job.</p></div></field>
+    </record>
+    <record id="guide_auditlog_rules" model="startup.setup.guide">
+        <field name="module_name">auditlog</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">auditlog.menu_action_auditlog_rule_tree</field>
+        <field name="name">Regole di audit</field>
+        <field name="body" type="html"><div><p>Crea una regola per ogni modello da tracciare (per esempio partner, prodotti, listini) e premi "Abbonati". Traccia solo ciò che serve: ogni regola aumenta il database.</p></div></field>
+    </record>
+    <record id="guide_password_policy" model="startup.setup.guide">
+        <field name="module_name">password_security</field>
+        <field name="sequence">10</field>
+        <field name="target_type">settings</field>
+        <field name="name">Politica delle password</field>
+        <field name="body" type="html"><div><p>Nelle impostazioni generali imposta lunghezza minima, caratteri obbligatori, scadenza e numero di password precedenti non riutilizzabili.</p></div></field>
+    </record>
+    <record id="guide_ribbon_name" model="startup.setup.guide">
+        <field name="module_name">web_environment_ribbon</field>
+        <field name="sequence">10</field>
+        <field name="target_type">action</field>
+        <field name="target_ref">base.ir_config_list_action</field>
+        <field name="name">Nastro dell'ambiente</field>
+        <field name="body" type="html"><div><p>Il parametro di sistema <code>ribbon.name</code> è il testo del nastro (per esempio TEST). In produzione impostalo a <code>False</code> per nasconderlo.</p></div></field>
+    </record>
+    <record id="guide_project_settings" model="startup.setup.guide">
+        <field name="module_name">project</field>
+        <field name="sequence">10</field>
+        <field name="target_type">settings</field>
+        <field name="name">Funzioni dei progetti</field>
+        <field name="body" type="html"><div><p>Nelle impostazioni dei progetti attiva fogli ore, milestone, dipendenze tra attività e stadi secondo necessità.</p></div></field>
+    </record>
+</odoo>

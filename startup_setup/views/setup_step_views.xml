@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Button "Open" of the menu list of a step. -->
+    <record id="action_startup_setup_open_menu" model="ir.actions.server">
+        <field name="name">Open menu</field>
+        <field name="model_id" ref="model_startup_setup_step"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_menu()</field>
+    </record>
+
+    <record id="view_startup_setup_step_form" model="ir.ui.view">
+        <field name="name">startup.setup.step.form</field>
+        <field name="model">startup.setup.step</field>
+        <field name="arch" type="xml">
+            <form string="Setup step">
+                <header>
+                    <button name="action_install" type="object" class="btn-primary" string="Install"
+                            invisible="state != 'pending'"
+                            confirm="The module is installed now and the interface reloads. Continue?"/>
+                    <button name="action_open_settings" type="object" string="Open settings"
+                            class="btn-primary" invisible="state != 'configure' or not settings_field_ids"/>
+                    <button name="action_mark_configured" type="object" string="Mark as configured"
+                            invisible="state != 'configure'"/>
+                    <button name="action_reopen" type="object" string="Configure again"
+                            invisible="state != 'done' or not configured"/>
+                    <button name="action_open_module" type="object" string="Module"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,configure,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="shortdesc" placeholder="Module not found"/></h1>
+                        <h3><field name="module_name"/></h3>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not problem">
+                        <field name="problem" nolabel="1"/>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not last_error">
+                        <strong>Last install attempt failed:</strong>
+                        <field name="last_error" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="summary"/>
+                            <field name="area"/>
+                            <field name="origin"/>
+                            <field name="required_by" invisible="not required_by"/>
+                        </group>
+                        <group>
+                            <field name="is_core"/>
+                            <field name="author"/>
+                            <field name="website" widget="url"/>
+                            <field name="installed_date" invisible="not installed_date"/>
+                            <field name="configured_date" invisible="not configured_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Guide" name="guide" invisible="not check_ids">
+                            <field name="check_ids">
+                                <list editable="bottom" create="0" delete="0" decoration-muted="done">
+                                    <field name="done" widget="boolean_toggle"/>
+                                    <field name="name" readonly="1"/>
+                                    <field name="body" readonly="1"/>
+                                    <field name="target_type" column_invisible="1"/>
+                                    <button name="action_open_target" type="object" string="Open"
+                                            icon="fa-external-link" invisible="target_type == 'none'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Settings" name="settings" invisible="not settings_field_ids">
+                            <p class="text-muted">
+                                Options this module adds to the Settings. "Open settings" shows them.
+                            </p>
+                            <field name="settings_app" invisible="1"/>
+                            <field name="settings_field_ids" readonly="1">
+                                <list>
+                                    <field name="field_description" string="Option"/>
+                                    <field name="help"/>
+                                    <field name="name" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Menus" name="menus" invisible="not menu_ids">
+                            <p class="text-muted">Menu entries this module adds: master data and configuration live here.</p>
+                            <field name="menu_ids" readonly="1">
+                                <list>
+                                    <field name="complete_name" string="Menu"/>
+                                    <button name="%(startup_setup.action_startup_setup_open_menu)d" type="action"
+                                            string="Open" icon="fa-external-link" context="{'menu_id': id}"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description_html" readonly="1"/>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Choices made while configuring this module..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_startup_setup_step_list" model="ir.ui.view">
+        <field name="name">startup.setup.step.list</field>
+        <field name="model">startup.setup.step</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'done'" decoration-warning="state == 'configure'"
+                  decoration-danger="state in ('missing', 'blocked')" decoration-info="state == 'pending'">
+                <field name="sequence" widget="handle" column_invisible="1"/>
+                <field name="plan_id" optional="hide"/>
+                <field name="module_name"/>
+                <field name="shortdesc"/>
+                <field name="area"/>
+                <field name="origin"/>
+                <field name="is_core" optional="show"/>
+                <field name="checks_todo" string="Tasks left"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'" decoration-warning="state == 'configure'"
+                       decoration-danger="state in ('missing', 'blocked')" decoration-info="state == 'pending'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_startup_setup_step_search" model="ir.ui.view">
+        <field name="name">startup.setup.step.search</field>
+        <field name="model">startup.setup.step</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="module_name"/>
+                <field name="area"/>
+                <filter name="pending" string="To install" domain="[('state', '=', 'pending')]"/>
+                <filter name="configure" string="To configure" domain="[('state', '=', 'configure')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <filter name="problem" string="Problems" domain="[('state', 'in', ('missing', 'blocked'))]"/>
+                <separator/>
+                <filter name="listed" string="In the list" domain="[('origin', '=', 'listed')]"/>
+                <filter name="dependency" string="Dependencies" domain="[('origin', '=', 'dependency')]"/>
+                <filter name="core" string="Odoo modules" domain="[('is_core', '=', True)]"/>
+                <group>
+                    <filter name="group_area" string="Area" context="{'group_by': 'area'}"/>
+                    <filter name="group_plan" string="Plan" context="{'group_by': 'plan_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_startup_setup_step" model="ir.actions.act_window">
+        <field name="name">Setup steps</field>
+        <field name="res_model">startup.setup.step</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_configure': 1}</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_startup_setup_guide_list" model="ir.ui.view">
+        <field name="name">startup.setup.guide.list</field>
+        <field name="model">startup.setup.guide</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="module_name"/>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="target_type"/>
+                <field name="target_ref"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_startup_setup_guide_form" model="ir.ui.view">
+        <field name="name">startup.setup.guide.form</field>
+        <field name="model">startup.setup.guide</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="module_name"/>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="target_type"/>
+                        <field name="target_ref" invisible="target_type not in ('menu', 'action')"
+                               required="target_type in ('menu', 'action')"/>
+                    </group>
+                    <field name="body"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_startup_setup_guide_search" model="ir.ui.view">
+        <field name="name">startup.setup.guide.search</field>
+        <field name="model">startup.setup.guide</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="module_name"/>
+                <field name="name"/>
+                <group>
+                    <filter name="group_module" string="Module" context="{'group_by': 'module_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_startup_setup_guide" model="ir.actions.act_window">
+        <field name="name">Guides</field>
+        <field name="res_model">startup.setup.guide</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_module': 1}</field>
+    </record>
+</odoo>

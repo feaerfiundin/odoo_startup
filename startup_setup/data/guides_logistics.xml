@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guide di configurazione: una per compito, in italiano. -->
+<odoo>
+    <record id="guide_stock_warehouses" model="startup.setup.guide">
+        <field name="module_name">stock</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">stock.menu_action_warehouse_form</field>
+        <field name="name">Magazzini</field>
+        <field name="body" type="html"><div><p>Rinomina il magazzino creato all'installazione (nome e sigla breve compaiono sui documenti) e crea gli altri magazzini fisici.</p></div></field>
+    </record>
+    <record id="guide_stock_settings" model="startup.setup.guide">
+        <field name="module_name">stock</field>
+        <field name="sequence">20</field>
+        <field name="target_type">settings</field>
+        <field name="name">Funzioni di magazzino</field>
+        <field name="body" type="html"><div><p>Nelle impostazioni attiva solo ciò che usi: ubicazioni di stoccaggio, percorsi multi-fase, lotti e numeri di serie, unità di misura, varianti di prodotto.</p></div></field>
+    </record>
+    <record id="guide_stock_locations" model="startup.setup.guide">
+        <field name="module_name">stock</field>
+        <field name="sequence">30</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">stock.menu_action_location_form</field>
+        <field name="name">Ubicazioni</field>
+        <field name="body" type="html"><div><p>Con le ubicazioni attive crea la struttura (scaffali, zone) sotto lo stock del magazzino.</p></div></field>
+    </record>
+    <record id="guide_stock_operation_types" model="startup.setup.guide">
+        <field name="module_name">stock</field>
+        <field name="sequence">40</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">stock.menu_pickingtype</field>
+        <field name="name">Tipi di operazione</field>
+        <field name="body" type="html"><div><p>Controlla ricevimenti, consegne e trasferimenti interni: sequenze, ubicazioni predefinite e politica di prenotazione.</p></div></field>
+    </record>
+    <record id="guide_stock_categories" model="startup.setup.guide">
+        <field name="module_name">stock</field>
+        <field name="sequence">50</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">stock.menu_product_category_config_stock</field>
+        <field name="name">Categorie di prodotto</field>
+        <field name="body" type="html"><div><p>Crea le categorie e imposta su ciascuna il metodo di costo e la valorizzazione del magazzino (manuale o automatica) concordati con l'amministrazione.</p></div></field>
+    </record>
+    <record id="guide_stock_no_negative" model="startup.setup.guide">
+        <field name="module_name">stock_no_negative</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">stock.menu_product_category_config_stock</field>
+        <field name="name">Giacenze negative</field>
+        <field name="body" type="html"><div><p>Il modulo blocca le giacenze negative. Le eccezioni si impostano con l'opzione che consente la giacenza negativa, sulle categorie di prodotto, sui prodotti o sulle ubicazioni.</p></div></field>
+    </record>
+    <record id="guide_stock_inventory_adjustments" model="startup.setup.guide">
+        <field name="module_name">stock_inventory</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">stock_inventory.menu_action_inventory_tree</field>
+        <field name="name">Rettifiche di inventario</field>
+        <field name="body" type="html"><div><p>Le rettifiche si fanno a gruppi (per ubicazione, categoria o prodotto). Fai il primo inventario per caricare le giacenze iniziali.</p></div></field>
+    </record>
+    <record id="guide_sale_settings" model="startup.setup.guide">
+        <field name="module_name">sale_management</field>
+        <field name="sequence">10</field>
+        <field name="target_type">settings</field>
+        <field name="name">Funzioni di vendita</field>
+        <field name="body" type="html"><div><p>Nelle impostazioni di Vendite scegli cosa usare: listini, sconti, modelli di preventivo, firma e pagamento online, politica di fatturazione (sull'ordinato o sul consegnato).</p></div></field>
+    </record>
+    <record id="guide_sale_templates" model="startup.setup.guide">
+        <field name="module_name">sale_management</field>
+        <field name="sequence">20</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">sale_management.sale_order_template_menu</field>
+        <field name="name">Modelli di preventivo</field>
+        <field name="body" type="html"><div><p>Crea i modelli di preventivo più usati, con righe, validità e condizioni.</p></div></field>
+    </record>
+    <record id="guide_purchase_settings" model="startup.setup.guide">
+        <field name="module_name">purchase</field>
+        <field name="sequence">10</field>
+        <field name="target_type">settings</field>
+        <field name="name">Funzioni di acquisto</field>
+        <field name="body" type="html"><div><p>Nelle impostazioni di Acquisti scegli l'approvazione degli ordini sopra un importo, il controllo delle fatture (sull'ordinato o sul ricevuto) e le richieste d'offerta ai fornitori.</p></div></field>
+    </record>
+    <record id="guide_purchase_request_settings" model="startup.setup.guide">
+        <field name="module_name">purchase_request</field>
+        <field name="sequence">10</field>
+        <field name="target_type">none</field>
+        <field name="name">Richieste di acquisto</field>
+        <field name="body" type="html"><div><p>Assegna agli utenti i gruppi Purchase Request User (crea le richieste) e Purchase Request Manager (le approva e le trasforma in richieste d'offerta).</p></div></field>
+    </record>
+</odoo>

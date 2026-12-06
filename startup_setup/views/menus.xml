@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_startup_setup_root" name="Startup Setup" sequence="900"
+              groups="base.group_system" web_icon="startup_setup,static/description/icon.png"/>
+    <menuitem id="menu_startup_setup_current" name="Current plan" parent="menu_startup_setup_root"
+              action="action_startup_setup_current" sequence="10"/>
+    <menuitem id="menu_startup_setup_steps" name="Steps" parent="menu_startup_setup_root"
+              action="action_startup_setup_step" sequence="20"/>
+    <menuitem id="menu_startup_setup_config" name="Configuration" parent="menu_startup_setup_root" sequence="90"/>
+    <menuitem id="menu_startup_setup_import" name="Import a module list" parent="menu_startup_setup_config"
+              action="action_startup_setup_import" sequence="10"/>
+    <menuitem id="menu_startup_setup_plans" name="Plans" parent="menu_startup_setup_config"
+              action="action_startup_setup_plan" sequence="20"/>
+    <menuitem id="menu_startup_setup_guides" name="Guides" parent="menu_startup_setup_config"
+              action="action_startup_setup_guide" sequence="30"/>
+</odoo>

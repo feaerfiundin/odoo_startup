@@ -1,0 +1,752 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* startup_setup
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 21:10+0000\n"
+"PO-Revision-Date: 2026-12-06 21:10+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);
+"
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_step.py:0
+msgid "%(dep)s, needed by %(mod)s, is not available"
+msgstr "%(dep)s, richiesto da %(mod)s, non è disponibile"
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_guide.py:0
+msgid ""
+"%(ref)s is not available: the module that provides it is not installed yet."
+msgstr "%(ref)s non è disponibile: il modulo che lo fornisce non è ancora installato."
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_step.py:0
+msgid "%s is not in the addons path."
+msgstr "%s non è nel percorso dei moduli."
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_step.py:0
+msgid "%s is not installable"
+msgstr "%s non è installabile"
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_step.py:0
+msgid "%s is not waiting to be installed."
+msgstr "%s non è in attesa di installazione."
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "<strong>Last install attempt failed:</strong>"
+msgstr "<strong>L'ultimo tentativo di installazione non è riuscito:</strong>"
+
+#. module: startup_setup
+#: model:ir.model.constraint,message:startup_setup.constraint_startup_setup_check_step_guide_unique
+msgid "A guide appears once per step."
+msgstr "Una guida compare una sola volta per passo."
+
+#. module: startup_setup
+#: model:ir.model.fields.selection,name:startup_setup.selection__startup_setup_guide__target_type__action
+msgid "Action"
+msgstr "Azione"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__area
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_search
+msgid "Area"
+msgstr "Area"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__author
+msgid "Author"
+msgstr "Autore"
+
+#. module: startup_setup
+#: model:ir.model.fields.selection,name:startup_setup.selection__startup_setup_step__state__blocked
+msgid "Blocked"
+msgstr "Bloccato"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__body
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_guide__body
+msgid "Body"
+msgstr "Testo"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_import_form
+msgid "Cancel"
+msgstr "Annulla"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__checks_todo
+msgid "Checks Todo"
+msgstr "Compiti da fare"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Choices made while configuring this module..."
+msgstr "Scelte fatte configurando questo modulo..."
+
+#. module: startup_setup
+#: model:ir.ui.menu,name:startup_setup.menu_startup_setup_config
+msgid "Configuration"
+msgstr "Configurazione"
+
+#. module: startup_setup
+#: model:ir.model,name:startup_setup.model_startup_setup_guide
+msgid "Configuration guide of a module"
+msgstr "Guida di configurazione di un modulo"
+
+#. module: startup_setup
+#: model:ir.model,name:startup_setup.model_startup_setup_check
+msgid "Configuration task of a setup step"
+msgstr "Compito di configurazione di un passo"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Configure again"
+msgstr "Configura di nuovo"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__configured
+msgid "Configured"
+msgstr "Configurato"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__configured_date
+msgid "Configured Date"
+msgstr "Data di configurazione"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__count_configure
+msgid "Count Configure"
+msgstr "Da configurare"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__count_done
+msgid "Count Done"
+msgstr "Completati"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__count_pending
+msgid "Count Pending"
+msgstr "Da installare"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__count_problem
+msgid "Count Problem"
+msgstr "Problemi"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__count_total
+msgid "Count Total"
+msgstr "Totale"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_import_form
+msgid "Create plan"
+msgstr "Crea il piano"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__create_uid
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_guide__create_uid
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_import__create_uid
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__create_uid
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__create_uid
+msgid "Created by"
+msgstr "Creato da"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__create_date
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_guide__create_date
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_import__create_date
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__create_date
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__create_date
+msgid "Created on"
+msgstr "Creato il"
+
+#. module: startup_setup
+#: model:ir.ui.menu,name:startup_setup.menu_startup_setup_current
+msgid "Current plan"
+msgstr "Piano corrente"
+
+#. module: startup_setup
+#: model:ir.model.fields,help:startup_setup.field_startup_setup_import__name
+msgid "Defaults to the file name and the date."
+msgstr "Se vuoto: nome del file e data."
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_search
+msgid "Dependencies"
+msgstr "Dipendenze"
+
+#. module: startup_setup
+#: model:ir.model.fields.selection,name:startup_setup.selection__startup_setup_step__origin__dependency
+msgid "Dependency"
+msgstr "Dipendenza"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Description"
+msgstr "Descrizione"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__description_html
+msgid "Description HTML"
+msgstr "Descrizione HTML"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__display_name
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_guide__display_name
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_import__display_name
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__display_name
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__display_name
+msgid "Display Name"
+msgstr "Nome visualizzato"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__done
+#: model:ir.model.fields.selection,name:startup_setup.selection__startup_setup_step__state__done
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_list
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_search
+msgid "Done"
+msgstr "Completato"
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_plan.py:0
+msgid "Every installable module of this plan is installed."
+msgstr "Tutti i moduli installabili di questo piano sono installati."
+
+#. module: startup_setup
+#: model:ir.model.fields,help:startup_setup.field_startup_setup_guide__target_ref
+msgid ""
+"External ID of the menu or action to open, e.g. "
+"stock.menu_action_warehouse_form."
+msgstr "ID esterno del menu o dell'azione da aprire, per esempio stock.menu_action_warehouse_form."
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_import__filename
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__filename
+msgid "Filename"
+msgstr "Nome del file"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__guide_id
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__check_ids
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Guide"
+msgstr "Guida"
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_guide.py:0
+msgid "Guide %s: set the XML ID of the menu or action to open."
+msgstr "Guida %s: indica l'ID XML del menu o dell'azione da aprire."
+
+#. module: startup_setup
+#: model:ir.actions.act_window,name:startup_setup.action_startup_setup_guide
+#: model:ir.ui.menu,name:startup_setup.menu_startup_setup_guides
+msgid "Guides"
+msgstr "Guide"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__has_config
+msgid "Has Config"
+msgstr "Ha configurazione"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__id
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_guide__id
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_import__id
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__id
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__id
+msgid "ID"
+msgstr "ID"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__import_errors
+msgid "Import Errors"
+msgstr "Errori di importazione"
+
+#. module: startup_setup
+#: model:ir.actions.act_window,name:startup_setup.action_startup_setup_import
+#: model:ir.model,name:startup_setup.model_startup_setup_import
+#: model:ir.ui.menu,name:startup_setup.menu_startup_setup_import
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_import_form
+msgid "Import a module list"
+msgstr "Importa una lista di moduli"
+
+#. module: startup_setup
+#: model:ir.model.fields.selection,name:startup_setup.selection__startup_setup_step__origin__listed
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_search
+msgid "In the list"
+msgstr "Nella lista"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Install"
+msgstr "Installa"
+
+#. module: startup_setup
+#: model:ir.model.fields,help:startup_setup.field_startup_setup_step__sequence
+msgid "Install order: dependencies come first."
+msgstr "Ordine di installazione: prima le dipendenze."
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+msgid "Install the next module"
+msgstr "Installa il prossimo modulo"
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_step.py:0
+msgid "Install these modules first, one at a time: %s"
+msgstr "Installa prima questi moduli, uno alla volta: %s"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__installed_date
+msgid "Installed Date"
+msgstr "Data di installazione"
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_step.py:0
+msgid ""
+"Installing %(name)s failed:\n"
+"%(error)s"
+msgstr "L'installazione di %(name)s non è riuscita:\n%(error)s"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__last_error
+msgid "Last Error"
+msgstr "Ultimo errore"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__write_uid
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_guide__write_uid
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_import__write_uid
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__write_uid
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__write_uid
+msgid "Last Updated by"
+msgstr "Ultimo aggiornamento di"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__write_date
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_guide__write_date
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_import__write_date
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__write_date
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__write_date
+msgid "Last Updated on"
+msgstr "Ultimo aggiornamento il"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+msgid "Lines of the file that are not module names, ignored:"
+msgstr "Righe del file che non sono nomi di moduli, ignorate:"
+
+#. module: startup_setup
+#: model:ir.model.fields,help:startup_setup.field_startup_setup_plan__import_errors
+msgid "Lines of the file that are not module names."
+msgstr "Righe del file che non sono nomi di moduli."
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_import_form
+msgid ""
+"Load modules.txt: one technical name per line, comments start with #.\n"
+"                    The plan lists the modules and every dependency (Odoo modules included)\n"
+"                    in the order they must be installed. Nothing is installed now."
+msgstr "Carica modules.txt: un nome tecnico per riga, i commenti iniziano con #.\n                    Il piano elenca i moduli e tutte le dipendenze (moduli Odoo compresi)\n                    nell'ordine di installazione. Per ora non viene installato niente."
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Mark as configured"
+msgstr "Segna come configurato"
+
+#. module: startup_setup
+#: model:ir.model.fields.selection,name:startup_setup.selection__startup_setup_guide__target_type__menu
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Menu"
+msgstr "Menu"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid ""
+"Menu entries this module adds: master data and configuration live here."
+msgstr "Voci di menu aggiunte da questo modulo: qui ci sono anagrafiche e configurazione."
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__menu_ids
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Menus"
+msgstr "Menu"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__shortdesc
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_guide_search
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Module"
+msgstr "Modulo"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_guide__module_name
+msgid "Module Name"
+msgstr "Nome del modulo"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_import__file
+msgid "Module list"
+msgstr "Lista dei moduli"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Module not found"
+msgstr "Modulo non trovato"
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_step.py:0
+msgid ""
+"Module not found in the addons path, or not installable for this version."
+msgstr "Modulo non trovato nel percorso dei moduli, o non installabile per questa versione."
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__module_id
+msgid "Module record"
+msgstr "Record del modulo"
+
+#. module: startup_setup
+#: model:ir.model,name:startup_setup.model_startup_setup_plan
+msgid "Module setup plan"
+msgstr "Piano di installazione dei moduli"
+
+#. module: startup_setup
+#: model:ir.model,name:startup_setup.model_startup_setup_step
+msgid "Module setup step"
+msgstr "Passo di installazione di un modulo"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__module_state
+msgid "Module state"
+msgstr "Stato del modulo"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_list
+msgid "Modules"
+msgstr "Moduli"
+
+#. module: startup_setup
+#: model:ir.model.fields,help:startup_setup.field_startup_setup_step__required_by
+msgid "Modules of the list that need this one."
+msgstr "Moduli della lista che richiedono questo."
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__name
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_guide__name
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__next_step_id
+msgid "Next Step"
+msgstr "Prossimo passo"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+msgid "Next to install"
+msgstr "Prossimo da installare"
+
+#. module: startup_setup
+#: model:ir.model.fields.selection,name:startup_setup.selection__startup_setup_step__state__missing
+msgid "Not available"
+msgstr "Non disponibile"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__notes
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Notes"
+msgstr "Note"
+
+#. module: startup_setup
+#: model:ir.model.fields.selection,name:startup_setup.selection__startup_setup_guide__target_type__none
+msgid "Nothing to open"
+msgstr "Niente da aprire"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__is_core
+msgid "Odoo module"
+msgstr "Modulo Odoo"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_search
+msgid "Odoo modules"
+msgstr "Moduli Odoo"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Open"
+msgstr "Apri"
+
+#. module: startup_setup
+#: model:ir.actions.server,name:startup_setup.action_startup_setup_open_menu
+msgid "Open menu"
+msgstr "Apri menu"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Open settings"
+msgstr "Apri impostazioni"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Option"
+msgstr "Opzione"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Options this module adds to the Settings. \"Open settings\" shows them."
+msgstr "Opzioni che questo modulo aggiunge alle Impostazioni. \"Apri impostazioni\" le mostra."
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__origin
+msgid "Origin"
+msgstr "Origine"
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/wizard/setup_import.py:0
+msgid "Other"
+msgstr "Altro"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__plan_id
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_search
+msgid "Plan"
+msgstr "Piano"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_import__name
+msgid "Plan name"
+msgstr "Nome del piano"
+
+#. module: startup_setup
+#: model:ir.ui.menu,name:startup_setup.menu_startup_setup_plans
+msgid "Plans"
+msgstr "Piani"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__problem
+msgid "Problem"
+msgstr "Problema"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_list
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_search
+msgid "Problems"
+msgstr "Problemi"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+msgid "Refresh guides"
+msgstr "Aggiorna le guide"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__required_by
+msgid "Required By"
+msgstr "Richiesto da"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__sequence
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_guide__sequence
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__sequence
+msgid "Sequence"
+msgstr "Sequenza"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__settings_field_ids
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Settings"
+msgstr "Impostazioni"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__settings_app
+msgid "Settings App"
+msgstr "Sezione delle impostazioni"
+
+#. module: startup_setup
+#: model:ir.model.fields.selection,name:startup_setup.selection__startup_setup_guide__target_type__settings
+msgid "Settings of the module"
+msgstr "Impostazioni del modulo"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+msgid "Setup plan"
+msgstr "Piano di installazione"
+
+#. module: startup_setup
+#: model:ir.actions.act_window,name:startup_setup.action_startup_setup_plan
+msgid "Setup plans"
+msgstr "Piani di installazione"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "Setup step"
+msgstr "Passo di installazione"
+
+#. module: startup_setup
+#: model:ir.actions.act_window,name:startup_setup.action_startup_setup_step
+msgid "Setup steps"
+msgstr "Passi di installazione"
+
+#. module: startup_setup
+#: model:ir.model.fields,help:startup_setup.field_startup_setup_step__is_core
+msgid "Ships with Odoo (not OCA or third party)."
+msgstr "Incluso in Odoo (non OCA né di terze parti)."
+
+#. module: startup_setup
+#: model:ir.ui.menu,name:startup_setup.menu_startup_setup_root
+msgid "Startup Setup"
+msgstr "Avvio guidato"
+
+#. module: startup_setup
+#: model:ir.actions.server,name:startup_setup.action_startup_setup_current
+msgid "Startup setup"
+msgstr "Avvio guidato"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__state
+msgid "State"
+msgstr "Stato"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__step_id
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_plan__step_ids
+msgid "Step"
+msgstr "Passo"
+
+#. module: startup_setup
+#: model:ir.ui.menu,name:startup_setup.menu_startup_setup_steps
+msgid "Steps"
+msgstr "Passi"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__summary
+msgid "Summary"
+msgstr "Sommario"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_check__target_type
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_guide__target_type
+msgid "Target Type"
+msgstr "Cosa aprire"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_guide__target_ref
+msgid "Target XML ID"
+msgstr "ID XML da aprire"
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_list
+msgid "Tasks left"
+msgstr "Compiti rimasti"
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__module_name
+msgid "Technical name"
+msgstr "Nome tecnico"
+
+#. module: startup_setup
+#: model:ir.model.fields,help:startup_setup.field_startup_setup_guide__module_name
+msgid "Technical name of the module the task belongs to."
+msgstr "Nome tecnico del modulo a cui appartiene il compito."
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/wizard/setup_import.py:0
+msgid "The file is not a UTF-8 text file."
+msgstr "Il file non è un file di testo UTF-8."
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/wizard/setup_import.py:0
+msgid "The file lists no module."
+msgstr "Il file non elenca nessun modulo."
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_guide.py:0
+msgid "The menu %s does not open anything."
+msgstr "Il menu %s non apre niente."
+
+#. module: startup_setup
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_form
+msgid "The module is installed now and the interface reloads. Continue?"
+msgstr "Il modulo viene installato ora e l'interfaccia si ricarica. Continuare?"
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_step.py:0
+msgid "This menu does not open anything."
+msgstr "Questo menu non apre niente."
+
+#. module: startup_setup
+#: model:ir.model.fields.selection,name:startup_setup.selection__startup_setup_step__state__configure
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_list
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_search
+msgid "To configure"
+msgstr "Da configurare"
+
+#. module: startup_setup
+#: model:ir.model.fields.selection,name:startup_setup.selection__startup_setup_step__state__pending
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_form
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_plan_list
+#: model_terms:ir.ui.view,arch_db:startup_setup.view_startup_setup_step_search
+msgid "To install"
+msgstr "Da installare"
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_step.py:0
+msgid "Unsupported search on the state of a setup step."
+msgstr "Ricerca non supportata sullo stato di un passo."
+
+#. module: startup_setup
+#: model:ir.model.fields,field_description:startup_setup.field_startup_setup_step__website
+msgid "Website"
+msgstr "Sito web"
+
+#. module: startup_setup
+#: model:ir.model.fields,help:startup_setup.field_startup_setup_check__body
+#: model:ir.model.fields,help:startup_setup.field_startup_setup_guide__body
+msgid "What to do and why."
+msgstr "Cosa fare e perché."
+
+#. module: startup_setup
+#. odoo-python
+#: code:addons/startup_setup/models/setup_step.py:0
+msgid "dependency cycle through %s"
+msgstr "dipendenza circolare attraverso %s"
+
+#. module: startup_setup
+#: model:ir.model.fields,help:startup_setup.field_startup_setup_import__file
+msgid "modules.txt: one technical name per line."
+msgstr "modules.txt: un nome tecnico per riga."

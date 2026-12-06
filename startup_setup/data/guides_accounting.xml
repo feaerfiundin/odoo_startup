@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guide di configurazione: una per compito, in italiano. -->
+<odoo>
+    <record id="guide_account_localization" model="startup.setup.guide">
+        <field name="module_name">account</field>
+        <field name="sequence">10</field>
+        <field name="target_type">settings</field>
+        <field name="name">Localizzazione fiscale</field>
+        <field name="body" type="html"><div><p>In Impostazioni &gt; Contabilità scegli il pacchetto fiscale <b>Italia</b> (piano dei conti e imposte italiane). Va fatto prima di registrare movimenti: dopo non si cambia più.</p></div></field>
+    </record>
+    <record id="guide_account_taxes" model="startup.setup.guide">
+        <field name="module_name">account</field>
+        <field name="sequence">20</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">account.menu_action_tax_form</field>
+        <field name="name">Imposte</field>
+        <field name="body" type="html"><div><p>Verifica le aliquote IVA caricate dalla localizzazione, attiva quelle che usi e archivia le altre. Controlla le imposte predefinite di vendita e acquisto nelle impostazioni.</p></div></field>
+    </record>
+    <record id="guide_account_journals" model="startup.setup.guide">
+        <field name="module_name">account</field>
+        <field name="sequence">30</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">account.menu_action_account_journal_form</field>
+        <field name="name">Registri e conti bancari</field>
+        <field name="body" type="html"><div><p>Crea un registro per ogni conto corrente (IBAN) e controlla le sequenze di numerazione di fatture e note di credito.</p></div></field>
+    </record>
+    <record id="guide_account_payment_terms" model="startup.setup.guide">
+        <field name="module_name">account</field>
+        <field name="sequence">40</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">account.menu_action_payment_term_form</field>
+        <field name="name">Termini di pagamento</field>
+        <field name="body" type="html"><div><p>Crea i termini usati con clienti e fornitori (rimessa diretta, 30/60/90 gg fine mese, RiBa) e assegnali ai partner.</p></div></field>
+    </record>
+    <record id="guide_account_fiscal_positions" model="startup.setup.guide">
+        <field name="module_name">account</field>
+        <field name="sequence">50</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">account.menu_action_account_fiscal_position_form</field>
+        <field name="name">Posizioni fiscali</field>
+        <field name="body" type="html"><div><p>Controlla le posizioni fiscali (Italia, UE, extra UE, split payment, reverse charge) e la mappatura delle imposte.</p></div></field>
+    </record>
+    <record id="guide_account_fiscal_year" model="startup.setup.guide">
+        <field name="module_name">account</field>
+        <field name="sequence">60</field>
+        <field name="target_type">settings</field>
+        <field name="name">Esercizio e date di blocco</field>
+        <field name="body" type="html"><div><p>Imposta l'ultimo giorno dell'esercizio nelle impostazioni di Contabilità. Le date di blocco si impostano dopo ogni chiusura periodica.</p></div></field>
+    </record>
+    <record id="guide_account_asset_profiles" model="startup.setup.guide">
+        <field name="module_name">account_asset_management</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">account_asset_management.account_asset_profile_menu</field>
+        <field name="name">Profili cespiti</field>
+        <field name="body" type="html"><div><p>Crea un profilo per ogni categoria di cespiti, con conti, metodo e durata dell'ammortamento. Le fatture fornitore con il profilo sulla riga creano il cespite.</p></div></field>
+    </record>
+    <record id="guide_currency_rate_providers" model="startup.setup.guide">
+        <field name="module_name">currency_rate_update</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">currency_rate_update.menu_res_currency_rate_provider</field>
+        <field name="name">Fornitori dei cambi</field>
+        <field name="body" type="html"><div><p>Crea un fornitore (per esempio Banca Centrale Europea) con le valute da aggiornare e la frequenza. Serve solo se usi valute diverse dall'euro.</p></div></field>
+    </record>
+    <record id="guide_date_range_types" model="startup.setup.guide">
+        <field name="module_name">date_range</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">date_range.menu_date_range_type_action</field>
+        <field name="name">Tipi di intervallo di date</field>
+        <field name="body" type="html"><div><p>Crea i tipi (Esercizio, Trimestre, Mese) e genera gli intervalli con il generatore. Li usano i report MIS e le liquidazioni IVA.</p></div></field>
+    </record>
+    <record id="guide_mis_templates" model="startup.setup.guide">
+        <field name="module_name">mis_builder</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">mis_builder.mis_report_view_menu</field>
+        <field name="name">Modelli di report MIS</field>
+        <field name="body" type="html"><div><p>Crea o importa i modelli (conto economico, stato patrimoniale riclassificato) e poi le istanze di report con i periodi da confrontare.</p></div></field>
+    </record>
+</odoo>

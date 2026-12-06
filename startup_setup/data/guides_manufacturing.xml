@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guide di configurazione: una per compito, in italiano. -->
+<odoo>
+    <record id="guide_mrp_settings" model="startup.setup.guide">
+        <field name="module_name">mrp</field>
+        <field name="sequence">10</field>
+        <field name="target_type">settings</field>
+        <field name="name">Funzioni di produzione</field>
+        <field name="body" type="html"><div><p>Nelle impostazioni di Produzione attiva gli <b>ordini di lavoro</b> se lavori per fasi e centri di lavoro, poi sottoprodotti, gestione dei lotti e controllo delle varianti secondo necessità.</p></div></field>
+    </record>
+    <record id="guide_mrp_workcenters" model="startup.setup.guide">
+        <field name="module_name">mrp</field>
+        <field name="sequence">20</field>
+        <field name="target_type">action</field>
+        <field name="target_ref">mrp.mrp_workcenter_action</field>
+        <field name="name">Centri di lavoro</field>
+        <field name="body" type="html"><div><p>Crea un centro di lavoro per ogni macchina o reparto, con capacità, orario di lavoro, costo orario ed efficienza. Servono agli ordini di lavoro e a OpenMES.</p></div></field>
+    </record>
+    <record id="guide_mrp_boms" model="startup.setup.guide">
+        <field name="module_name">mrp</field>
+        <field name="sequence">30</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">mrp.menu_mrp_bom_form_action</field>
+        <field name="name">Distinte base</field>
+        <field name="body" type="html"><div><p>Crea le distinte base dei prodotti finiti, con componenti e operazioni sui centri di lavoro.</p></div></field>
+    </record>
+    <record id="guide_mrp_multi_level_areas" model="startup.setup.guide">
+        <field name="module_name">mrp_multi_level</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">mrp_multi_level.menu_mrp_areas</field>
+        <field name="name">Aree MRP</field>
+        <field name="body" type="html"><div><p>All'installazione viene creata un'area MRP per il magazzino principale: creane una per ogni altro magazzino pianificato. Poi imposta i parametri MRP dei prodotti per area (tempi, lotto minimo e multiplo).</p></div></field>
+    </record>
+    <record id="guide_qc_tests" model="startup.setup.guide">
+        <field name="module_name">quality_control_oca</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">quality_control_oca.qc_test_menu</field>
+        <field name="name">Test di qualità</field>
+        <field name="body" type="html"><div><p>Crea i test con le domande (qualitative o quantitative, con tolleranze) raggruppati per categoria.</p></div></field>
+    </record>
+    <record id="guide_qc_triggers" model="startup.setup.guide">
+        <field name="module_name">quality_control_oca</field>
+        <field name="sequence">20</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">quality_control_oca.qc_trigger_menu</field>
+        <field name="name">Attivazione dei controlli</field>
+        <field name="body" type="html"><div><p>I trigger generano un'ispezione quando avviene un'operazione (ricevimento, produzione). Assegna i test a prodotti o categorie, con il trigger che li avvia.</p></div></field>
+    </record>
+    <record id="guide_mgmtsystem_systems" model="startup.setup.guide">
+        <field name="module_name">mgmtsystem</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">mgmtsystem.menu_mgmtsystem_configuration_system</field>
+        <field name="name">Sistemi di gestione</field>
+        <field name="body" type="html"><div><p>Crea il sistema di gestione (per esempio ISO 9001 qualità) a cui collegare manuali, audit, non conformità e azioni.</p></div></field>
+    </record>
+    <record id="guide_mgmtsystem_settings" model="startup.setup.guide">
+        <field name="module_name">mgmtsystem</field>
+        <field name="sequence">20</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">mgmtsystem.menu_mgmtsystem_settings</field>
+        <field name="name">Applicazioni del sistema di gestione</field>
+        <field name="body" type="html"><div><p>Nelle impostazioni del sistema di gestione attiva le funzioni usate (audit, non conformità, reclami, pericoli, ambiente).</p></div></field>
+    </record>
+    <record id="guide_mgmtsystem_nc_config" model="startup.setup.guide">
+        <field name="module_name">mgmtsystem_nonconformity</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">mgmtsystem_nonconformity.menu_open_nonconformity_origin</field>
+        <field name="name">Origini, cause e gravità delle non conformità</field>
+        <field name="body" type="html"><div><p>Rivedi gli elenchi di origini, cause e livelli di gravità: sono i valori che si scelgono a ogni non conformità.</p></div></field>
+    </record>
+    <record id="guide_maintenance_categories" model="startup.setup.guide">
+        <field name="module_name">maintenance</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">maintenance.menu_maintenance_cat</field>
+        <field name="name">Categorie di attrezzature</field>
+        <field name="body" type="html"><div><p>Crea le categorie (macchine, utensili, impianti) con il loro responsabile.</p></div></field>
+    </record>
+    <record id="guide_maintenance_teams" model="startup.setup.guide">
+        <field name="module_name">maintenance</field>
+        <field name="sequence">20</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">maintenance.menu_maintenance_teams</field>
+        <field name="name">Squadre di manutenzione</field>
+        <field name="body" type="html"><div><p>Crea le squadre e i loro membri: ricevono le richieste di manutenzione.</p></div></field>
+    </record>
+    <record id="guide_maintenance_equipment" model="startup.setup.guide">
+        <field name="module_name">maintenance</field>
+        <field name="sequence">30</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">maintenance.menu_equipment_form</field>
+        <field name="name">Attrezzature</field>
+        <field name="body" type="html"><div><p>Registra macchine e attrezzature, con categoria, squadra e dati del fornitore.</p></div></field>
+    </record>
+    <record id="guide_maintenance_plans" model="startup.setup.guide">
+        <field name="module_name">maintenance_plan</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">maintenance_plan.menu_m_plan_form</field>
+        <field name="name">Piani di manutenzione preventiva</field>
+        <field name="body" type="html"><div><p>Crea i tipi di manutenzione e i piani periodici delle attrezzature: generano le richieste in automatico.</p></div></field>
+    </record>
+    <record id="guide_commission_types" model="startup.setup.guide">
+        <field name="module_name">commission_oca</field>
+        <field name="sequence">10</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">commission_oca.menu_commission_type</field>
+        <field name="name">Tipi di provvigione</field>
+        <field name="body" type="html"><div><p>Crea i tipi di provvigione (percentuale fissa o a scaglioni, su fatturato o su incassato).</p></div></field>
+    </record>
+    <record id="guide_commission_agents" model="startup.setup.guide">
+        <field name="module_name">commission_oca</field>
+        <field name="sequence">20</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">commission_oca.menu_agent_form</field>
+        <field name="name">Agenti</field>
+        <field name="body" type="html"><div><p>Segna come agenti i partner che ricevono provvigioni, con il tipo di provvigione e la periodicità di liquidazione, poi assegnali ai clienti.</p></div></field>
+    </record>
+    <record id="guide_openmes_settings" model="startup.setup.guide">
+        <field name="module_name">openmes_connector</field>
+        <field name="sequence">10</field>
+        <field name="target_type">settings</field>
+        <field name="name">Collegamento a OpenMES</field>
+        <field name="body" type="html"><div><p>Nelle impostazioni attiva OpenMES, inserisci l'indirizzo dell'API e la chiave API creata in OpenMES, scegli l'origine degli ordini (ordini di vendita o di produzione) e registra il webhook. In produzione l'indirizzo del webhook deve essere HTTPS.</p></div></field>
+    </record>
+    <record id="guide_openmes_lines" model="startup.setup.guide">
+        <field name="module_name">openmes_connector</field>
+        <field name="sequence">20</field>
+        <field name="target_type">menu</field>
+        <field name="target_ref">openmes_connector.menu_openmes_lines</field>
+        <field name="name">Linee di produzione</field>
+        <field name="body" type="html"><div><p>Sincronizza le linee di produzione di OpenMES e scegli la linea predefinita. Collega i centri di lavoro di Odoo alle linee corrispondenti.</p></div></field>
+    </record>
+</odoo>

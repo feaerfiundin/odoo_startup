@@ -1,6 +1,6 @@
 # odoo_startup
 
-Safe publishing of a set of Odoo 18.0 addons, and (planned) their guided setup.
+Safe publishing of a set of Odoo 18.0 addons, and their guided setup (`startup_setup`).
 
 Production never reads the git sources. It loads a **copy** (no symlinks) of a
 release that was built, tested and then promoted by hand.
@@ -86,14 +86,50 @@ Set `notify_command` in `config.toml` to be told the outcome.
     python3 -m odoo_startup_tools.check modules.txt \
         --repos /path/to/repos --core core_modules.txt
 
+## Guided setup: the `startup_setup` module
+
+An Odoo module that installs the modules of a list **one at a time** and helps
+configure each of them, Odoo's own modules included.
+
+1. Make the addons of the list available to Odoo (for example with this
+   repository's releases or with docker_odoo_openmes), put `startup_setup` in
+   the addons path and install it.
+2. *Startup Setup > Configuration > Import a module list*: upload
+   `modules.txt`. Areas come from `## area: key | Title` lines or from a comment
+   between two rule lines (`# ====`). Nothing is installed yet: the plan lists
+   every module and every dependency in install order (dependencies first),
+   marking those not found or blocked by a missing dependency.
+3. *Install the next module* installs only the next module (its dependencies
+   are already installed), then the interface reloads on that module's page.
+   If the install fails, Odoo rolls it back and the error is kept on the step.
+4. The page of a module shows what to configure:
+   - **Guide**: hand-written tasks (data/guides_*.xml, in Italian) for the key
+     modules: company and fiscal data, accounting, Italian localization (e-invoicing,
+     VAT registers, RiBa, delivery notes), warehouse, sales, purchases,
+     manufacturing, quality, management system, maintenance, commissions,
+     queue_job, OpenMES connector. Each task opens its menu or settings and has
+     a done flag;
+   - **Settings**: the options the module adds to the Settings, with a button
+     that opens the right section;
+   - **Menus**: the menu entries it adds;
+   - description and notes.
+
+   *Mark as configured* closes the step. Modules with nothing to configure are
+   done as soon as they are installed.
+
+Guides are records (*Configuration > Guides*): add or edit them there, or in
+the data files to keep them under version control (an upgrade of the module
+resets the shipped ones). *Refresh guides* adds new guides to an existing plan.
+
+Only the Settings group (`base.group_system`) sees the module.
+
 ## Not covered yet
 
-- The `startup_setup` Odoo module (guided installation and configuration).
 - Updates of PostgreSQL major versions and of applications other than Odoo.
 
 ## Tests
 
-    python3 -m unittest
+    python3 -m unittest discover -s tests -t .
 
 ## License
 

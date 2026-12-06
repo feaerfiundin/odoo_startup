@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_startup_setup_plan,startup.setup.plan,model_startup_setup_plan,base.group_system,1,1,1,1
+access_startup_setup_step,startup.setup.step,model_startup_setup_step,base.group_system,1,1,1,1
+access_startup_setup_guide,startup.setup.guide,model_startup_setup_guide,base.group_system,1,1,1,1
+access_startup_setup_check,startup.setup.check,model_startup_setup_check,base.group_system,1,1,1,1
+access_startup_setup_import,startup.setup.import,model_startup_setup_import,base.group_system,1,1,1,1

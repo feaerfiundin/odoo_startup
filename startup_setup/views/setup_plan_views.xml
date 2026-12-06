@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_startup_setup_plan_form" model="ir.ui.view">
+        <field name="name">startup.setup.plan.form</field>
+        <field name="model">startup.setup.plan</field>
+        <field name="arch" type="xml">
+            <form string="Setup plan">
+                <header>
+                    <button name="action_install_next" type="object" class="btn-primary"
+                            string="Install the next module" invisible="not next_step_id"
+                            confirm="The module is installed now and the interface reloads. Continue?"/>
+                    <button name="action_refresh_guides" type="object" string="Refresh guides"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_pending" type="object" class="oe_stat_button" icon="fa-download">
+                            <field name="count_pending" widget="statinfo" string="To install"/>
+                        </button>
+                        <button name="action_open_configure" type="object" class="oe_stat_button" icon="fa-sliders">
+                            <field name="count_configure" widget="statinfo" string="To configure"/>
+                        </button>
+                        <button name="action_open_done" type="object" class="oe_stat_button" icon="fa-check">
+                            <field name="count_done" widget="statinfo" string="Done"/>
+                        </button>
+                        <button name="action_open_problem" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <field name="count_problem" widget="statinfo" string="Problems"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="next_step_id" string="Next to install"/>
+                            <field name="count_total" string="Modules"/>
+                        </group>
+                        <group>
+                            <field name="filename"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not import_errors">
+                        Lines of the file that are not module names, ignored:
+                        <field name="import_errors" nolabel="1"/>
+                    </div>
+                    <field name="step_ids" readonly="1">
+                        <list decoration-muted="state == 'done'" decoration-warning="state == 'configure'"
+                              decoration-danger="state in ('missing', 'blocked')" decoration-info="state == 'pending'">
+                            <field name="sequence" column_invisible="1"/>
+                            <field name="module_name"/>
+                            <field name="shortdesc"/>
+                            <field name="area"/>
+                            <field name="origin"/>
+                            <field name="is_core" optional="show"/>
+                            <field name="required_by" optional="hide"/>
+                            <field name="checks_todo" string="Tasks left" optional="show"/>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'done'" decoration-warning="state == 'configure'"
+                                   decoration-danger="state in ('missing', 'blocked')" decoration-info="state == 'pending'"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_startup_setup_plan_list" model="ir.ui.view">
+        <field name="name">startup.setup.plan.list</field>
+        <field name="model">startup.setup.plan</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="filename"/>
+                <field name="create_date"/>
+                <field name="count_total" string="Modules"/>
+                <field name="count_pending" string="To install"/>
+                <field name="count_configure" string="To configure"/>
+                <field name="count_done" string="Done"/>
+                <field name="count_problem" string="Problems"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_startup_setup_plan" model="ir.actions.act_window">
+        <field name="name">Setup plans</field>
+        <field name="res_model">startup.setup.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Opens the step installed last (to configure it) or the latest plan. -->
+    <record id="action_startup_setup_current" model="ir.actions.server">
+        <field name="name">Startup setup</field>
+        <field name="model_id" ref="model_startup_setup_plan"/>
+        <field name="state">code</field>
+        <field name="code">action = model._action_open_current()</field>
+    </record>
+</odoo>
