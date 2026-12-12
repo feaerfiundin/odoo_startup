@@ -1,3 +1,5 @@
+> **Archiviato.** Questo progetto ora è in [feaerfiundin/odoo-modules](https://github.com/feaerfiundin/odoo-modules) (modulo startup_setup, strumenti in tools/odoo_startup). Questo repository non è più aggiornato.
+
 # odoo_startup
 
 Safe publishing of a set of Odoo 18.0 addons, and their guided setup (`startup_setup`).
